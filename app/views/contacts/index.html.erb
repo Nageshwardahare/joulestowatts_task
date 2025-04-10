@@ -1,0 +1,29 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Contacts" %> <%= link_to "New contact", new_contact_path
+%>
+
+<h1>Contacts</h1>
+<table class="table">
+  <thead class="thead-dark">
+    <tr>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>Email</th>
+      <th>address</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <% @contacts.each do |contact| %>
+  <tbody>
+    <tr>
+      <td><%= contact.name %></td>
+      <td><%= contact.phone %></td>
+      <td><%= contact.email %></td>
+      <td><%= contact.address %></td>
+      <td><%= link_to "Show", contact %></td>
+    </tr>
+  </tbody>
+  <% end %>
+</table>
